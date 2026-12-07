@@ -37,6 +37,10 @@
             height: 100%;
         }
     </style>
+    <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+<link rel="manifest" href="index.manifest.json">
+
 </head>
 
 <body>
@@ -48,7 +52,10 @@
 
     <script src="index.js"></script>
     <script>
-        const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":7723932,"index.wasm":37896978},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"});
+        const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":7724572,"index.wasm":37896978},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"});
+        engine.installServiceWorker().catch((error) => {
+            console.warn("PWA service worker installation failed:", error);
+        });
         const splash = document.getElementById("splash");
 
         const minimumSplashTime = 1000;
